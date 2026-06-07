@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iftar Digest — Guided Reflections</title>
+  <meta name="description" content="Nightly Ramadan reflections on the Beautiful Names of Allah. Archive for 1446 AH and 1447 AH." />
+  <link rel="icon" href="assets/gr-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">✦ Iftar Digest</div>
+      <h1>Nightly reflections, one Name at a time.</h1>
+      <p class="lede">Two years of Ramadan reflections on the Beautiful Names of Allah — short pieces written for the moment between athaan and iftar.</p>
+      <div class="page-hero__tabs" role="tablist">
+        <button class="tab" data-year="1447" role="tab">1447 AH</button>
+        <button class="tab" data-year="1446" role="tab">1446 AH</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Calendar grid -->
+      <div class="calendar-grid" id="calendar"></div>
+    </div>
+  </section>
+
+  <!-- Reading overlay -->
+  <div class="reader-overlay" id="reader" aria-hidden="true">
+    <div class="reader">
+      <div class="reader__head">
+        <div>
+          <div class="reader__meta">
+            <span id="readerYear">1447 AH</span>
+            <span class="dot"></span>
+            <span id="readerDay">Day 1</span>
+          </div>
+          <h2 class="reader__title" id="readerTitle"></h2>
+          <div class="reader__sub" id="readerSub"></div>
+        </div>
+        <div class="reader__actions">
+          <button class="icon-btn" id="readerBookmark" aria-label="Bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+          <button class="icon-btn" id="readerPrint" aria-label="Print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg></button>
+          <button class="icon-btn" id="readerClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="reader__body" id="readerBody"></div>
+      <div class="reader__nav">
+        <button class="btn btn--ghost" id="readerPrev">← Previous day</button>
+        <button class="btn btn--ghost" id="readerNext">Next day →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    GR.init("iftar");
+
+    let currentYear = "1447";
+    let data = { "1446": [], "1447": [] };
+    const cal = document.getElementById("calendar");
+    const tabs = document.querySelectorAll(".tab");
+
+    async function load(year) {
+      if (data[year].length) return data[year];
+      const r = await fetch("content/iftar-" + year + ".json");
+      data[year] = await r.json();
+      return data[year];
+    }
+
+    function ord(n) { const s=["th","st","nd","rd"], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); }
+
+    async function render(year) {
+      currentYear = year;
+      tabs.forEach(t => t.classList.toggle("is-active", t.dataset.year === year));
+      const items = await load(year);
+      cal.innerHTML = items.map(it => `
+        <button class="cal-cell" data-day="${it.day}">
+          <div class="cal-cell__num">${ord(it.day)}</div>
+          <div class="cal-cell__name">${it.name}</div>
+          <div class="cal-cell__meaning">${it.meaning || ""}</div>
+          ${GR.isBookmarked("iftar-"+year+"-"+it.day) ? '<div class="cal-cell__bookmark">★</div>' : ''}
+        </button>
+      `).join("");
+      cal.querySelectorAll(".cal-cell").forEach(b => b.addEventListener("click", () => openReader(year, +b.dataset.day)));
+    }
+
+    function openReader(year, day) {
+      const items = data[year];
+      const it = items.find(x => x.day === day);
+      if (!it) return;
+      document.getElementById("readerYear").textContent = year + " AH";
+      document.getElementById("readerDay").textContent = "Day " + day;
+      document.getElementById("readerTitle").textContent = it.name;
+      document.getElementById("readerSub").textContent = it.meaning || "";
+      document.getElementById("readerBody").innerHTML = (it.body || "")
+        .split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, "<br/>")}</p>`).join("");
+      const overlay = document.getElementById("reader");
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+      // bookmark state
+      const bid = "iftar-" + year + "-" + day;
+      const bbtn = document.getElementById("readerBookmark");
+      function syncBM() { bbtn.classList.toggle("is-on", GR.isBookmarked(bid)); }
+      syncBM();
+      bbtn.onclick = () => { GR.toggleBookmark(bid); syncBM(); render(currentYear); };
+
+      document.getElementById("readerPrev").onclick = () => openReader(year, day > 1 ? day - 1 : items.length);
+      document.getElementById("readerNext").onclick = () => openReader(year, day < items.length ? day + 1 : 1);
+      document.getElementById("readerPrint").onclick = () => window.print();
+      // url
+      history.replaceState(null, "", "?year=" + year + "&day=" + day);
+    }
+
+    function closeReader() {
+      document.getElementById("reader").classList.remove("is-open");
+      document.getElementById("reader").setAttribute("aria-hidden", "true");
+      history.replaceState(null, "", location.pathname);
+    }
+
+    document.getElementById("readerClose").onclick = closeReader;
+    document.getElementById("reader").addEventListener("click", e => { if (e.target.id === "reader") closeReader(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeReader(); });
+
+    tabs.forEach(t => t.addEventListener("click", () => render(t.dataset.year)));
+
+    // Initial: respect URL params
+    (async function () {
+      const p = new URLSearchParams(location.search);
+      const y = p.get("year") === "1446" ? "1446" : "1447";
+      await render(y);
+      const d = parseInt(p.get("day") || "0", 10);
+      if (d) openReader(y, d);
+    })();
+  </script>
+</body>
+</html>

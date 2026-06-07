@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guided Reflection Box — Guided Reflections</title>
+  <link rel="icon" href="assets/gr-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="product-hero">
+    <div class="container">
+      <div class="product-hero__grid">
+        <div>
+          <div class="eyebrow">✦ Customised • Made with Haybee Graphics</div>
+          <h1>The Guided Reflection Box.</h1>
+          <p class="lede">A personalised journal-and-stationery set, made for the work of reflection. Your name on the cover, a heartfelt note inside, and pages waiting for your own reminders.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--primary" href="#order">Pre-order yours →</a>
+            <a class="btn btn--ghost" href="#whats-inside">What's inside</a>
+          </div>
+          <div class="product-stats">
+            <div><strong>3</strong><span>Customised pieces</span></div>
+            <div><strong>30+</strong><span>Reflection prompts</span></div>
+            <div><strong>1</strong><span>Heartfelt note from us</span></div>
+          </div>
+        </div>
+        <div class="product-hero__visual">
+          <div class="product-mock">
+            <div class="product-mock__box">
+              <div class="product-mock__label">
+                <div style="font-family:var(--font-display);font-size:1.6rem">Guided Reflections</div>
+                <div style="opacity:.7;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-top:.3rem">For a Good End</div>
+                <div class="product-mock__name">— Your Name —</div>
+              </div>
+              <div class="product-mock__ribbon"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="whats-inside">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <div class="eyebrow">What's inside</div>
+          <h2>Everything for a season of reflection.</h2>
+        </div>
+      </div>
+      <div class="grid grid--3">
+        <div class="card"><div class="card__title" style="font-size:1.4rem">Personalised journal</div><div class="card__excerpt">Your name embossed on the cover. Lined and unlined pages. Prompts at the start of each section.</div></div>
+        <div class="card"><div class="card__title" style="font-size:1.4rem">Reflection cards</div><div class="card__excerpt">A deck of 30 prompt cards — pull one each morning, sit with it, write what comes.</div></div>
+        <div class="card"><div class="card__title" style="font-size:1.4rem">A handwritten note</div><div class="card__excerpt">A short message from the Guided Reflections team — for you, by name.</div></div>
+        <div class="card"><div class="card__title" style="font-size:1.4rem">Tasbeeh</div><div class="card__excerpt">A simple wooden tasbeeh, in the colours of the box.</div></div>
+        <div class="card"><div class="card__title" style="font-size:1.4rem">Bookmark set</div><div class="card__excerpt">Three printed bookmarks with verses to keep close while you read.</div></div>
+        <div class="card"><div class="card__title" style="font-size:1.4rem">Gift packaging</div><div class="card__excerpt">A linen-wrapped box, ribbon-tied — ready to give, or to receive yourself.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="order" style="background:var(--bg-muted)">
+    <div class="container" style="max-width:760px">
+      <div class="section-head" style="text-align:center;justify-content:center">
+        <div class="section-head__title" style="text-align:center">
+          <div class="eyebrow">Pre-order</div>
+          <h2>Reserve your box.</h2>
+          <p>Boxes are made to order. Tell us about yours and we'll be in touch.</p>
+        </div>
+      </div>
+      <form class="order-form" onsubmit="event.preventDefault(); const f=this; const body=encodeURIComponent('Name: '+f.name.value+'\nEmail: '+f.email.value+'\nName for cover: '+f.cover.value+'\nNotes: '+f.notes.value); window.location.href='mailto:guidedreflections@gmail.com?subject=Reflection Box pre-order&body='+body;">
+        <div class="field"><label>Your name</label><input name="name" required /></div>
+        <div class="field"><label>Email</label><input name="email" type="email" required /></div>
+        <div class="field"><label>Name for the cover</label><input name="cover" placeholder="As you'd like it embossed" required /></div>
+        <div class="field"><label>Anything you'd like us to know</label><textarea name="notes" rows="4" placeholder="A gift? A particular occasion? Tell us a little."></textarea></div>
+        <button type="submit" class="btn btn--primary" style="width:100%">Send pre-order request →</button>
+        <p style="text-align:center;font-size:.85rem;color:var(--ink-muted);margin-top:1rem">Or email us directly at <a href="/cdn-cgi/l/email-protection#5730223e3332332532313b3234233e38392417303a363e3b7934383a"><span class="__cf_email__" data-cfemail="412634282524253324272d242235282e2f3201262c20282d6f222e2c">[email&#160;protected]</span></a></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="assets/app.js"></script>
+  <script>GR.init("products");</script>
+</body>
+</html>

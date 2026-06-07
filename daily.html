@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Reflections — Guided Reflections</title>
+  <link rel="icon" href="assets/gr-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">✦ Daily Reflections</div>
+      <h1>Thirty quiet reminders, every Islamic month.</h1>
+      <p class="lede">Short visual reflections — a verse, a name, a thought to return to. Browse by month, save your favourites, and let one settle into your day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="month-tabs" id="monthTabs"></div>
+      <div class="daily-grid" id="dailyGrid"></div>
+      <p style="text-align:center;color:var(--ink-muted);margin-top:3rem;font-size:.95rem">
+        Graphics for these reflections are uploaded each month.<br/>
+        Subscribe to the <a href="https://wa.link/n0pscz" target="_blank" rel="noopener">WhatsApp channel</a> to receive them as they go live.
+      </p>
+    </div>
+  </section>
+
+  <div id="siteFooter"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    GR.init("daily");
+    const months = ["Muharram","Safar","Rabīʿ al-Awwal","Rabīʿ al-Thānī","Jumādā al-Ūlā","Jumādā al-Thāniyah","Rajab","Shaʿbān","Ramadan","Shawwāl","Dhū al-Qaʿdah","Dhū al-Ḥijjah"];
+    const themes = ["Patience & sabr","Gratitude","Sincerity (ikhlās)","Tawakkul","The tongue","Sacred months","Hope (rajāʾ)","The heart","Quranic months","Joy &  ʿīd","Pilgrimage","Sacrifice"];
+    let active = new Date().getMonth();
+
+    const tabs = document.getElementById("monthTabs");
+    tabs.innerHTML = months.map((m,i) => `<button class="month-tab" data-i="${i}">${m}</button>`).join("");
+
+    function render() {
+      tabs.querySelectorAll(".month-tab").forEach((b,i) => b.classList.toggle("is-active", i === active));
+      const grid = document.getElementById("dailyGrid");
+      grid.innerHTML = `
+        <div class="daily-grid__intro">
+          <div class="eyebrow">${months[active]}</div>
+          <h3>${themes[active]}</h3>
+          <p>This month's reflections explore <em>${themes[active].toLowerCase()}</em> through verses, hadith, and short notes from the team.</p>
+        </div>
+      ` + Array.from({length: 30}, (_, i) => `
+        <article class="daily-card" data-day="${i+1}">
+          <div class="daily-card__inner">
+            <div class="daily-card__placeholder">
+              <span class="daily-card__day">${String(i+1).padStart(2,"0")}</span>
+              <span class="daily-card__hint">Reflection ${i+1}</span>
+            </div>
+            <div class="daily-card__meta">
+              <span>${months[active]}, Day ${i+1}</span>
+              <button class="bm" aria-label="Bookmark">★</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".bm").forEach((b,i) => {
+        const id = "daily-" + active + "-" + (i+1);
+        if (GR.isBookmarked(id)) b.classList.add("is-on");
+        b.addEventListener("click", e => { e.stopPropagation(); GR.toggleBookmark(id); b.classList.toggle("is-on"); });
+      });
+    }
+    tabs.addEventListener("click", e => {
+      const b = e.target.closest(".month-tab"); if (!b) return;
+      active = +b.dataset.i; render();
+    });
+    render();
+  </script>
+</body>
+</html>

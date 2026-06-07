@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>30 in 30 Dua — Guided Reflections</title>
+  <link rel="icon" href="assets/gr-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">✦ Series</div>
+      <h1>30 in 30 Dua.</h1>
+      <p class="lede">A short dua a day — for thirty days. Memorise one, sit with its meaning, then carry it into Ramadan, Qiyam al-Layl, and the rest of your life.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="#duas">Start Day 1 →</a>
+        <a class="btn btn--ghost" href="#articles">Read the prep series</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="duas">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <div class="eyebrow">Daily duas</div>
+          <h2>Thirty days. Thirty duas.</h2>
+        </div>
+      </div>
+      <div class="dua-grid" id="duaGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="articles" style="background:var(--bg-muted)">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <div class="eyebrow">Companion series</div>
+          <h2>Preparing for Ramadan.</h2>
+          <p>Twelve articles to ready the heart before the month arrives.</p>
+        </div>
+      </div>
+      <div class="article-list" id="articleList">
+        <article class="article-stub"><div class="article-stub__num">01</div><h3>Setting the intention</h3><p>Why Ramadan begins long before the first fast — and how to begin preparing now.</p></article>
+        <article class="article-stub"><div class="article-stub__num">02</div><h3>Cleansing the heart</h3><p>Forgiveness, both asking and offering, as the foundation of a productive Ramadan.</p></article>
+        <article class="article-stub"><div class="article-stub__num">03</div><h3>Reconnecting with the Qur'an</h3><p>Building a daily relationship with the Book before the nights of revelation.</p></article>
+        <article class="article-stub"><div class="article-stub__num">04</div><h3>Gentle, sustainable habits</h3><p>Why 5 minutes a day beats 2 hours once — and how to begin small.</p></article>
+        <article class="article-stub"><div class="article-stub__num">05</div><h3>Body &amp; energy</h3><p>Sleep, food, hydration — preparing the vessel that will carry you through 30 days.</p></article>
+        <article class="article-stub"><div class="article-stub__num">06</div><h3>Reflection &amp; journalling</h3><p>Tools for noticing what is happening inside, not just what is happening outside.</p></article>
+        <article class="article-stub"><div class="article-stub__num">07</div><h3>Charity as a habit</h3><p>Choosing one cause, one cadence, one quiet rhythm of giving.</p></article>
+        <article class="article-stub"><div class="article-stub__num">08</div><h3>Salah, slowly</h3><p>Returning to the prayer with attention before adding more to it.</p></article>
+        <article class="article-stub"><div class="article-stub__num">09</div><h3>Dhikr &amp; remembrance</h3><p>Filling the in-between moments with what is light and lasting.</p></article>
+        <article class="article-stub"><div class="article-stub__num">10</div><h3>Family &amp; community</h3><p>The people whose Ramadan is bound up with yours — making space for them.</p></article>
+        <article class="article-stub"><div class="article-stub__num">11</div><h3>Last ten nights</h3><p>Planning for them now so they are not lost when they arrive.</p></article>
+        <article class="article-stub"><div class="article-stub__num">12</div><h3>After Ramadan</h3><p>What you carry forward — the small habits that outlast the month.</p></article>
+      </div>
+      <p style="text-align:center;color:var(--ink-muted);margin-top:2rem;font-size:.95rem">Articles roll out weekly via the <a href="https://wa.link/n0pscz" target="_blank" rel="noopener">WhatsApp channel</a>.</p>
+    </div>
+  </section>
+
+  <!-- Dua reader -->
+  <div class="reader-overlay" id="reader" aria-hidden="true">
+    <div class="reader">
+      <div class="reader__head">
+        <div>
+          <div class="reader__meta"><span id="rDay">Day 1</span><span class="dot"></span><span>30 in 30 Dua</span></div>
+          <h2 class="reader__title" id="rTrans"></h2>
+        </div>
+        <div class="reader__actions">
+          <button class="icon-btn" id="rBookmark" aria-label="Bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
+          <button class="icon-btn" id="rPrint" aria-label="Print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg></button>
+          <button class="icon-btn" id="rClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="reader__body">
+        <div class="arabic" id="rArabic" dir="rtl"></div>
+        <div class="translit" id="rTransLit"></div>
+        <div class="translation" id="rTranslation"></div>
+        <div class="explanation" id="rBody"></div>
+      </div>
+      <div class="reader__nav">
+        <button class="btn btn--ghost" id="rPrev">← Previous day</button>
+        <button class="btn btn--ghost" id="rNext">Next day →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    GR.init("duas");
+    let duas = [];
+    const grid = document.getElementById("duaGrid");
+
+    function render() {
+      grid.innerHTML = duas.map(d => `
+        <button class="dua-card" data-day="${d.day}">
+          <div class="dua-card__head">
+            <span class="dua-card__day">Day ${d.day}</span>
+            ${GR.isBookmarked("dua-"+d.day) ? '<span class="dua-card__bm">★</span>' : ''}
+          </div>
+          <div class="dua-card__arabic" dir="rtl">${(d.arabic||"").slice(0,80)}${(d.arabic||"").length>80?"…":""}</div>
+          <div class="dua-card__sub">${d.transliteration || d.translation || ""}</div>
+        </button>
+      `).join("");
+      grid.querySelectorAll(".dua-card").forEach(el => el.addEventListener("click", () => open(+el.dataset.day)));
+    }
+
+    function open(day) {
+      const d = duas.find(x => x.day === day); if (!d) return;
+      document.getElementById("rDay").textContent = "Day " + day;
+      document.getElementById("rArabic").textContent = d.arabic || "";
+      document.getElementById("rTransLit").textContent = d.transliteration || "";
+      document.getElementById("rTrans").textContent = d.transliteration ? d.transliteration.split(",")[0].slice(0,60) : ("Day " + day);
+      document.getElementById("rTranslation").textContent = d.translation || "";
+      document.getElementById("rBody").innerHTML = (d.body || "").split(/\n\n+/).map(p => `<p>${p.replace(/\n/g,"<br/>")}</p>`).join("");
+      const o = document.getElementById("reader"); o.classList.add("is-open"); o.setAttribute("aria-hidden","false");
+      const bid = "dua-" + day, bbtn = document.getElementById("rBookmark");
+      function sync() { bbtn.classList.toggle("is-on", GR.isBookmarked(bid)); }
+      sync(); bbtn.onclick = () => { GR.toggleBookmark(bid); sync(); render(); };
+      document.getElementById("rPrev").onclick = () => open(day>1?day-1:duas.length);
+      document.getElementById("rNext").onclick = () => open(day<duas.length?day+1:1);
+      document.getElementById("rPrint").onclick = () => window.print();
+      history.replaceState(null,"","?day="+day);
+    }
+    function close() { document.getElementById("reader").classList.remove("is-open"); history.replaceState(null,"",location.pathname); }
+    document.getElementById("rClose").onclick = close;
+    document.getElementById("reader").addEventListener("click", e => { if (e.target.id==="reader") close(); });
+    document.addEventListener("keydown", e => { if (e.key==="Escape") close(); });
+
+    (async function() {
+      const r = await fetch("content/duas.json"); duas = await r.json();
+      render();
+      const d = +new URLSearchParams(location.search).get("day");
+      if (d) open(d);
+    })();
+  </script>
+</body>
+</html>

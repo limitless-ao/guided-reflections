@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reflect &amp; Connect — Weekend Series — Guided Reflections</title>
+  <link rel="icon" href="assets/gr-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter+Tight:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Amiri:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;1,400&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="eyebrow">✦ Weekend Series</div>
+      <h1>Reflect &amp; Connect 🌙</h1>
+      <p class="lede">Every weekend, a quiet space to reflect on the Names of Allah and learn from the Prophets, Sahabah and Sahabiyyat — those whose lives are still teaching us today.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--primary" href="https://open.spotify.com/show/36ZScoSRDXmGna6NrjWmOk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m4.6 14.4c-.2.3-.6.4-.9.2-2.5-1.5-5.7-1.9-9.4-1-.4.1-.7-.1-.8-.5-.1-.4.1-.7.5-.8 4.1-.9 7.6-.5 10.4 1.2.3.2.4.6.2.9m1.2-2.7c-.2.4-.7.5-1.1.3-2.9-1.8-7.3-2.3-10.7-1.3-.4.1-.9-.1-1-.6-.1-.4.1-.9.6-1 4-1.2 8.8-.6 12.1 1.4.4.3.5.8.1 1.2m.1-2.8C14.4 8.8 8.7 8.6 5.4 9.7c-.5.2-1.1-.1-1.3-.7-.2-.5.1-1.1.7-1.3 3.8-1.2 10.1-.9 14 1.4.5.3.7 1 .4 1.5-.3.5-1 .7-1.5.4"/></svg>
+          Listen on Spotify
+        </a>
+        <a class="btn btn--ghost" href="#episodes">Browse all episodes →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="episodes">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-head__title">
+          <div class="eyebrow">All episodes</div>
+          <h2>Thirty-two reflections.</h2>
+        </div>
+        <input class="filter-input" id="filter" placeholder="Filter by title or topic…" />
+      </div>
+      <div class="episode-list" id="episodes-list"></div>
+    </div>
+  </section>
+
+  <!-- Episode reader -->
+  <div class="reader-overlay" id="reader" aria-hidden="true">
+    <div class="reader">
+      <div class="reader__head">
+        <div>
+          <div class="reader__meta"><span id="rEp">Episode</span><span class="dot"></span><span id="rTopic"></span></div>
+          <h2 class="reader__title" id="rTitle"></h2>
+        </div>
+        <div class="reader__actions">
+          <button class="icon-btn" id="rClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+        </div>
+      </div>
+      <div class="reader__body" id="rBody"></div>
+      <div class="reader__nav">
+        <button class="btn btn--ghost" id="rPrev">← Previous episode</button>
+        <button class="btn btn--ghost" id="rNext">Next episode →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="siteFooter"></div>
+  <script src="assets/app.js"></script>
+  <script>
+    GR.init("weekend");
+    let episodes = [];
+    const list = document.getElementById("episodes-list");
+    const filter = document.getElementById("filter");
+
+    function topic(e) {
+      const t = (e.title || "").toLowerCase();
+      if (t.includes("prophet") || t.includes("nabi") || t.includes("musa") || t.includes("nuh") || t.includes("ibrahim") || t.includes("yusuf") || t.includes("isa") || t.includes("muhammad") || t.includes("adam")) return "Prophets";
+      if (t.includes("sahaba") || t.includes("umar") || t.includes("abu bakr") || t.includes("uthman") || t.includes("ali") || t.includes("khadijah") || t.includes("aisha") || t.includes("fatimah") || t.includes("bilal")) return "Companions";
+      if (t.includes("al-") || t.includes("ar-") || t.includes("name")) return "Names of Allah";
+      return "Reflection";
+    }
+
+    function render() {
+      const q = filter.value.trim().toLowerCase();
+      const items = episodes.filter(e =>
+        !q || (e.title || "").toLowerCase().includes(q) || (e.body || "").toLowerCase().includes(q)
+      );
+      list.innerHTML = items.map(e => `
+        <button class="episode" data-idx="${e.idx}">
+          <div class="episode__num">${String(e.idx).padStart(2,"0")}</div>
+          <div class="episode__main">
+            <div class="episode__topic">${topic(e)}</div>
+            <div class="episode__title">${e.title || ("Episode " + e.idx)}</div>
+            <div class="episode__excerpt">${(e.body || "").replace(/\s+/g," ").slice(0,180)}…</div>
+          </div>
+          <div class="episode__chev">→</div>
+        </button>
+      `).join("");
+      list.querySelectorAll(".episode").forEach(el => el.addEventListener("click", () => open(+el.dataset.idx)));
+    }
+
+    function open(idx) {
+      const e = episodes.find(x => x.idx === idx); if (!e) return;
+      document.getElementById("rEp").textContent = "Episode " + String(idx).padStart(2,"0");
+      document.getElementById("rTopic").textContent = topic(e);
+      document.getElementById("rTitle").textContent = e.title || ("Episode " + idx);
+      document.getElementById("rBody").innerHTML = (e.body || "").split(/\n\n+/).map(p => `<p>${p.replace(/\n/g,"<br/>")}</p>`).join("");
+      const o = document.getElementById("reader"); o.classList.add("is-open"); o.setAttribute("aria-hidden","false");
+      document.getElementById("rPrev").onclick = () => open(idx > 1 ? idx-1 : episodes.length);
+      document.getElementById("rNext").onclick = () => open(idx < episodes.length ? idx+1 : 1);
+      history.replaceState(null,"","?ep="+idx);
+    }
+    function close() { document.getElementById("reader").classList.remove("is-open"); history.replaceState(null,"",location.pathname); }
+    document.getElementById("rClose").onclick = close;
+    document.getElementById("reader").addEventListener("click", e => { if (e.target.id==="reader") close(); });
+    document.addEventListener("keydown", e => { if (e.key==="Escape") close(); });
+    filter.addEventListener("input", render);
+
+    (async function() {
+      const r = await fetch("content/weekend.json"); episodes = await r.json();
+      render();
+      const ep = +new URLSearchParams(location.search).get("ep");
+      if (ep) open(ep);
+    })();
+  </script>
+</body>
+</html>
